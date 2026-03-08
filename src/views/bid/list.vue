@@ -2,75 +2,142 @@
   <div class="list">
     <el-breadcrumb separator="/" class="breadcrumb">
       <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
-      <el-breadcrumb-item>公告信息详情页</el-breadcrumb-item>
+      <el-breadcrumb-item>招投标列表</el-breadcrumb-item>
     </el-breadcrumb>
-    <div>
-      <el-table :header-cell-style="{ background: '#f5f7fa', height: '40px', color: '#515a6e', fontSize: '13px' }"
-        :data="infoList" @row-click="handleTableRow" style="width: 100%">
-        <el-table-column type="index" label="序号" width="150" />
-        <el-table-column prop="bidTitle" label="招投标标题" width="auto" />
-        <el-table-column prop="bidPublishDatetime" label="发布时间">
-          <template #default="scope">
+
+    <div class="content">
+      <el-table 
+        :header-cell-style="{ background: '#f5f7fa', height: '40px', color: '#515a6e', fontSize: '13px' }"
+        :data="infoList" 
+        @row-click="handleTableRow" 
+        style="width: 100%;">
+        <el-table-column type="index" label="序号" width="80" />
+        <el-table-column prop="bidTitle" label="招投标标题" />
+        <el-table-column prop="bidPublishDatetime" label="发布时间" width="180">
+          <template #default=scope>
             <span>{{ parseTime(scope.row.bidPublishDatetime, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
+
       </el-table>
-      <pagination :total="total" :page.sync="listQuery.pageNum" :limit.sync="listQuery.pageSize"
+
+      <pagination :total="total" v-model:page="listQuery.pageNum" v-model:limit="listQuery.pageSize"
         @pagination="getList" />
     </div>
   </div>
 </template>
-<script>
+<script setup>
+import { onMounted, reactive, ref } from 'vue';
+import { listBidding } from '@/api/bid/bidding'
+import { useRoute, useRouter } from 'vue-router';
+import { ElMessage } from 'element-plus';
+import { parseTime } from '@/utils/neu';
 
-import { listBidding } from '@/api/bid/Bidding'
-import { parseTime } from '@/utils/neu'
-export default {
-  name: 'List',
-  data() {
-    return {
-      infoList: [],
-      total: 0,
-      listQuery: {
-        pageNum: 1,
-        pageSize: 10,
-        category: 1
-      },
-      category: 1
+const router = useRouter()
+const route = useRoute()
+
+const infoList = ref([])
+const total = ref(0)
+const listQuery = reactive({
+  pageNum: 1,
+  pageSize: 10,
+  category: 1
+})
+
+const handleTableRow = (row) => {
+  if (!row.id) {
+    ElMessage.error('获取ID失败')
+    return
+  }
+  router.push({
+    path: '/bid/detail',
+    query: { id: row.id, category: listQuery.category }  // 带上 category，方便详情页面包屑返回
+  })
+}
+
+const getList = async () => {
+  listQuery.category = Number(route.query.category || 1)
+  try {
+    const res = await listBidding(listQuery)
+    console.log(res)
+    if (res && res.rows) {
+      infoList.value = res.rows
+      total.value = res.total
     }
-  },
-  created() {
-    this.category = this.$route.query.category;
-    this.getList();
-  },
-  methods: {
-    getList() {
-      this.listQuery.category = this.category;
-      listBidding(this.listQuery).then(res => {
-        console.log(res)
-        this.infoList = res.rows
-        this.total = res.total
-      })
-    },
-    handleTableRow(row) {
-      // 调试大法：先打印出来看看这一行数据长什么样！
-      console.log("当前点击的行数据：", row);
+  } catch (error) {
+    console.error('获取招投标列表失败', error)
+    ElMessage.error('获取列表失败，请稍后重试')
+  }
 
-      // 1. 优先尝试取 bidId，如果没有再取 id
-      // (竞赛坑点：有时候列表返的是 bidId，详情返的是 id)
-      const targetId = row.bidId || row.id;
 
-      if (!targetId) {
-        this.$message.error("获取ID失败，请检查控制台打印的数据字段名！");
-        return;
-      }
+}
+onMounted(() => {
+  getList()
+})
 
-      // 2. 跳转并携带参数
-      this.$router.push({
-        path: '/bid/detail',
-        query: { id: targetId } // 这里的 key 'id' 对应详情页 this.$route.query.id
-      });
-    },
+
+</script>
+
+<style scoped>
+.list {
+  padding: 20px 24px;
+}
+
+.breadcrumb {
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.content {
+  background: #fff;
+  border: 1px solid #ebeef5;
+  border-radius: 10px;
+  padding: 16px 16px 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.content :deep(.el-table) {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.content :deep(.el-table th.el-table__cell) {
+  font-weight: 600;
+}
+
+.content :deep(.el-table__row) {
+  cursor: pointer;
+}
+
+.content :deep(.el-table__row:hover > td.el-table__cell) {
+  background-color: #f5fbff;
+}
+
+.content :deep(.el-table .cell) {
+  line-height: 22px;
+}
+
+.content :deep(.pagination-container) {
+  padding: 18px 0 10px;
+}
+
+.content :deep(.el-pagination) {
+  justify-content: flex-end;
+}
+
+@media screen and (max-width: 768px) {
+  .list {
+    padding: 12px;
+  }
+
+  .content {
+    padding: 12px 10px 6px;
+    border-radius: 8px;
+  }
+
+  .content :deep(.el-pagination) {
+    justify-content: center;
   }
 }
-</script>
-<style></style>
+</style>

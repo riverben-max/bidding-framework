@@ -1,33 +1,36 @@
 <template>
   <div class="home-page">
     <div class="banner">
-      <swiper class="swiper-container" :modules="modules" :slides-per-view="1" :space-between="0" :loop="true"
+      <swiper class="swiper-container" :modules="modules" :loop="true"
         :autoplay="{ delay: 3000, disableOnInteraction: false }" :pagination="{ clickable: true }">
         <swiper-slide>
-          <img class="banner-img" src="@/assets/images/banner1.png" />
+          <img class="banner-img" src="@/assets/images/banner1.png">
         </swiper-slide>
         <swiper-slide>
-          <img class="banner-img" src="@/assets/images/banner2.png" />
+          <img class="banner-img" src="@/assets/images/banner2.png">
         </swiper-slide>
         <swiper-slide>
-          <img class="banner-img" src="@/assets/images/banner3.png" />
+          <img class="banner-img" src="@/assets/images/banner3.png">
         </swiper-slide>
+
       </swiper>
     </div>
 
     <div class="content">
       <el-row :gutter="20" class="section-row">
-
         <el-col :xs="24" :sm="24" :md="12">
-          <el-card shadow="never" class="section-card left-card">
-            <div class="section-header">
-              <div class="section-title">招标预告</div>
-              <div class="section-more" @click="goToMore(1)">更多 &gt;&gt;</div>
-            </div>
+          <el-card shadow="hover" class="section-card left-card">
+            <template #header>
+              <div class="section-header">
+                <span class="section-title">招标预告</span>
+                <span class="section-more" @click="goToMore(1)">更多 >></span>
+              </div>
+            </template>
+
             <div class="section-body">
               <ul class="bid-list">
-                <li v-for="(item, index) in previewList" :key="index" class="bid-item" @click="goToDetail(item)">
-                  <div class="bid-title text-ellipsis" :title="item.title">{{ item.bidTitle }}</div>
+                <li v-for="item in previewList" :key="item.id" class="bid-item" @click="goToDetail(item,1)">
+                  <div class="bid-title text-ellipsis" :title="item.bidTitle">{{ item.bidTitle }}</div>
                   <div class="bid-date">{{ formatDate(item.createTime) }}</div>
                 </li>
               </ul>
@@ -37,15 +40,17 @@
         </el-col>
 
         <el-col :xs="24" :sm="24" :md="12">
-          <el-card shadow="never" class="section-card right-card">
-            <div class="section-header">
-              <div class="section-title">招标公告</div>
-              <div class="section-more" @click="goToMore(2)">更多 &gt;&gt;</div>
-            </div>
+          <el-card shadow="hover" class="section-card left-card">
+            <template #header>
+              <div class="section-header">
+                <span class="section-title">招标公告</span>
+                <span class="section-more" @click="goToMore(2)">更多 >></span>
+              </div>
+            </template>
             <div class="section-body">
               <ul class="bid-list">
-                <li v-for="(item, index) in noticeList" :key="index" class="bid-item" @click="goToDetail(item)">
-                  <div class="bid-title text-ellipsis" :title="item.title">{{ item.bidTitle }}</div>
+                <li v-for="item in noticeList" :key="item.id" class="bid-item" @click="goToDetail(item, 2)">
+                  <div class="bid-title text-ellipsis" :title="item.bidTitle">{{ item.bidTitle }}</div>
                   <div class="bid-date">{{ formatDate(item.createTime) }}</div>
                 </li>
               </ul>
@@ -55,15 +60,17 @@
         </el-col>
 
         <el-col :xs="24" :sm="24" :md="12">
-          <el-card shadow="never" class="section-card left-card">
-            <div class="section-header">
-              <div class="section-title">中标公告</div>
-              <div class="section-more" @click="goToMore(3)">更多 &gt;&gt;</div>
-            </div>
+          <el-card shadow="hover" class="section-card left-card">
+            <template #header>
+              <div class="section-header">
+                <span class="section-title">中标公告</span>
+                <span class="section-more" @click="goToMore(3)">更多 >></span>
+              </div>
+            </template>
             <div class="section-body">
               <ul class="bid-list">
-                <li v-for="(item, index) in winningList" :key="index" class="bid-item" @click="goToDetail(item)">
-                  <div class="bid-title text-ellipsis" :title="item.title">{{ item.bidTitle }}</div>
+                <li v-for="item in winningList" :key="item.id" class="bid-item" @click="goToDetail(item,3)">
+                  <div class="bid-title text-ellipsis" :title="item.bidTitle">{{ item.bidTitle }}</div>
                   <div class="bid-date">{{ formatDate(item.createTime) }}</div>
                 </li>
               </ul>
@@ -73,16 +80,18 @@
         </el-col>
 
         <el-col :xs="24" :sm="24" :md="12">
-          <el-card shadow="never" class="section-card right-card">
-            <div class="section-header">
-              <div class="section-title">企业采购</div>
-              <div class="section-more" @click="goToMore(4)">更多 &gt;&gt;</div>
-            </div>
+          <el-card shadow="hover" class="section-card left-card">
+            <template #header>
+              <div class="section-header">
+                <span class="section-title">企业采购</span>
+                <span class="section-more" @click="goToMore(4)">更多 >></span>
+              </div>
+            </template>
             <div class="section-body">
               <ul class="bid-list">
-                <li v-for="(item, index) in enterpriseList" :key="index" class="bid-item" @click="goToDetail(item)">
-                  <div class="bid-title text-ellipsis" :title="item.title">{{ item.bidTitle }}</div>
-                  <div class="bid-date">{{ formatDate(item.bidPublishDatetime) }}</div>
+                <li v-for="item in enterpriseList" :key="item.id" class="bid-item" @click="goToDetail(item,4)">
+                  <div class="bid-title text-ellipsis" :title="item.bidTitle">{{ item.bidTitle }}</div>
+                  <div class="bid-date">{{ item.bidPublishDatetime }}</div>
                 </li>
               </ul>
               <div v-if="enterpriseList.length === 0" class="empty-tip">暂无数据</div>
@@ -96,93 +105,70 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
-// 1. 引入接口//服务员接口
-import { listBidding } from '@/api/bid/Bidding'
+import { onMounted, ref } from 'vue';
+import { listBidding } from '@/api/bid/bidding'
+import { useRouter } from 'vue-router';
+import { Swiper, SwiperSlide } from 'swiper/vue';
+import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 
-// 2. 引入 Swiper 相关组件和样式 (首页必须)
-import { Swiper, SwiperSlide } from 'swiper/vue'
-import { Autoplay, Pagination, Navigation } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
 
-const router = useRouter()
-// 定义 Swiper 模块
 const modules = [Autoplay, Pagination, Navigation]
 
-// 3. 定义 4 个板块的数据变量
-const previewList = ref([])    // 预告 (cat=1)
-const noticeList = ref([])     // 公告 (cat=2)
-const winningList = ref([])    // 中标 (cat=3)
-const enterpriseList = ref([]) // 采购 (cat=4)
+const previewList = ref([])
+const noticeList = ref([])
+const winningList = ref([])
+const enterpriseList = ref([])
 
-/**
- * 通用获取数据方法
- * targetRef：就是你传进去的那个空篮子（previewList 等）。
+const router = useRouter()
 
-为什么要这样写：为了**“偷懒”**。
-不用写 4 遍重复的逻辑。
-利用 JavaScript 的引用传递特性，让函数可以直接修改外面的变量。
-保持代码整洁、易维护。如果以后接口变了（比如 res.rows 变成了 res.data.list），你只需要改 fetchData 这一个地方，4 个板块就全都修好了。
- * @param {Number} categoryId 分类ID
- * @param {Ref} targetRef 对应的响应式变量
- */
-const fetchData = async (categoryId, targetRef) => {
-  const query = {
-    pageNum: 1,
-    pageSize: 5, // 首页只显示前5条
-    category: categoryId
-  }
+const goToMore = (type) => {
+  router.push({
+    path: 'bid/list',
+    query: { category: type }
+  })
+}
+
+const formatDate = (time) => {
+  if (!time) return ''
+  return String(time).substring(0, 10)
+}
+
+const goToDetail = (item, category) => {
+  const targetId = item.id || item.bidId
+  if (!targetId) return
+
+  router.push({
+    path: 'bid/detail',
+    query: { id: targetId, category: category }
+  })
+}
+
+const getData = async (categoryId, targetRef) => {
   try {
-    //等待服务员去后端获取数据
-    const res = await listBidding(query)
-    console.log(res)
-    // res 就是后端端上来的“盘子”
+    const res = await listBidding({
+      pageNum: 1,
+      pageSize: 5,
+      category: categoryId
+    })
     if (res && res.rows) {
-      // 把盘子里的菜（res.rows）倒进我们的碗（targetRef.value）里
       targetRef.value = res.rows
     }
   } catch (error) {
     console.error(`加载分类 ${categoryId} 失败`, error)
   }
+
 }
 
-// 4. 页面挂载时，同时请求4个接口
 onMounted(() => {
-  fetchData(1, previewList)
-  fetchData(2, noticeList)
-  fetchData(3, winningList)
-  fetchData(4, enterpriseList)
+  getData(1, previewList)
+  getData(2, noticeList)
+  getData(3, winningList)
+  getData(4, enterpriseList)
 })
 
-// 5. 跳转到详情页
-const goToDetail = (item) => {
-  // 兼容逻辑：有的接口返 id，有的返 bidId
-  const targetId = item.bidId || item.id
-  if (!targetId) return
-
-  router.push({
-    path: '/bid/detail',
-    query: { id: targetId }
-  })
-}
-
-// 6. 点击“更多”，跳转到列表页
-const goToMore = (type) => {
-  router.push({
-    path: '/bid/list',
-    query: { category: type }
-  })
-}
-
-// 7. 时间格式化
-const formatDate = (time) => {
-  if (!time) return ''
-  // 截取前10位: 2023-05-20
-  return time.replace('T', ' ').substring(0, 10)
-}
 </script>
 
 <style scoped>
@@ -230,9 +216,18 @@ const formatDate = (time) => {
   margin: 20px auto 40px;
 }
 
-.section-row {
+.el-row {
+
   margin-top: 16px;
-  align-items: stretch;
+}
+
+.el-row:last-child {
+  margin-bottom: 0;
+}
+
+.el-col {
+  margin-bottom: 20px;
+  border-radius: 4px;
 }
 
 .section-card {

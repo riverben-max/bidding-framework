@@ -105,9 +105,9 @@ service.interceptors.response.use(res => {
       return Promise.reject('error')
     } else {
       // #region agent log
-      if (res.request && res.request.responseURL && res.request.responseURL.includes('/bid/bidding/front/')) {
-        fetch('http://127.0.0.1:7242/ingest/3c664810-cd41-43df-94dd-f189b1aea09c',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'request.js:107',message:'response interceptor - detail API',data:{url:res.request.responseURL,hasResData:!!res.data,resDataKeys:res.data?Object.keys(res.data):null,resDataStr:JSON.stringify(res.data)},timestamp:Date.now(),sessionId:'debug-session',runId:'initial',hypothesisId:'B'})}).catch(()=>{});
-      }
+      // if (res.request && res.request.responseURL && res.request.responseURL.includes('/bid/bidding/front/')) {
+      //   fetch('http://127.0.0.1:7242/ingest/3c664810-cd41-43df-94dd-f189b1aea09c',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'request.js:107',message:'response interceptor - detail API',data:{url:res.request.responseURL,hasResData:!!res.data,resDataKeys:res.data?Object.keys(res.data):null,resDataStr:JSON.stringify(res.data)},timestamp:Date.now(),sessionId:'debug-session',runId:'initial',hypothesisId:'B'})}).catch(()=>{});
+      // }
       // #endregion
       return  Promise.resolve(res.data)
     }
