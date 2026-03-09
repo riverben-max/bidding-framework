@@ -16,7 +16,13 @@
                 </template>
             </el-table-column>
         </el-table>
+
+        <!-- 分页组件（Pagination 已在 main.js 全局注册，直接用） -->
+        <pagination :total="total" v-model:page="listQuery.pageNum" v-model:limit="listQuery.pageSize"
+            @pagination="getList" />
+
         <el-dialog v-model="dialogVersion" title="确认报名" width="400px">
+
             <p>确认要报名参与该投标项目吗？</p>
             <p v-if="currentList">{{ currentList.bidTitle }}</p>
             <template #footer>
