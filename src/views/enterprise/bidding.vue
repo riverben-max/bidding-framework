@@ -12,7 +12,9 @@
             <el-table-column prop="endDate" label="投标结束时间" width="180" />
             <el-table-column label="操作" width="120px" align="center">
                 <template #default="scope">
-                    <el-button @click="handleSignUp(scope.row)" type="primary" size="small">报名</el-button>
+                    <el-button v-if="scope.row.endDate" type="primary" @click="handleSignUp(scope.row)"
+                        size="small">报名</el-button>
+                    <el-button v-else type="info" disabled size="small">报名</el-button>
                 </template>
             </el-table-column>
         </el-table>
@@ -98,5 +100,20 @@ onMounted(() => {
     width: 90%;
     padding: 20px;
     margin-left: 20px;
+}
+
+@media screen and (max-width: 540px) {
+    .content {
+        margin-left: 15px;
+        padding: 10px;
+    }
+}
+
+:deep(.pagination-container) {
+    margin: 0;
+}
+
+:deep(.el-pagination) {
+    float: right;
 }
 </style>

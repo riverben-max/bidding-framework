@@ -51,3 +51,13 @@ export function exportFiles(query) {
     params: query
   })
 }
+
+// 下载招标附件
+export function downloadBidFile(fileName) {
+  return request({
+    url: '/common/download',
+    method: 'get',
+    params: { fileName },
+    responseType: 'blob'
+  })
+}
