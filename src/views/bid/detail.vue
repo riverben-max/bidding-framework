@@ -1,7 +1,7 @@
 <template>
   <div class="detail">
     <el-breadcrumb separator="/">
-      <el-breadcrumb-item :to="{ path: '/' }">homepage</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/' }">主页</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: '/list/bid' }">动态列表页</el-breadcrumb-item>
       <el-breadcrumb-item>动态详情</el-breadcrumb-item>
     </el-breadcrumb>
@@ -14,12 +14,12 @@
     <h3>附件下载</h3>
     <div v-if="FilesList.length > 0">
       <div v-for="item in FilesList" :key="item.id">
-        <el-icon>
-          <Document />
-        </el-icon>
         <span>{{ item.fileName }}</span>
-        <el-button type="success" @click="download(item.fileName)">点击下载</el-button>
+        <a :href="'http://localhost:9090/profile/upload/' + item.fileName">点击下载</a>
       </div>
+    </div>
+    <div v-else>
+      <el-empty description="暂无相关附件" :image-size="60" />
     </div>
   </div>
 </template>
@@ -27,8 +27,6 @@
 import { computed, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { getBidding } from '../../api/bid/bidding';
-import { downloadBidFile } from '../../api/bid/files';
-import { ElMessage } from 'element-plus';
 
 const route = useRoute()
 const detailData = ref({})
@@ -44,28 +42,6 @@ const FilesList = computed(() => {
   if (!list || !Array.isArray(list)) return []
   return list.filter(item => item && item.fileName)
 })
-
-const download = async (fileName) => {
-  try {
-    const data = downloadBidFile(fileName)
-    if (!data) return
-    const url = window.URL.createObjectURL(new Blob([data]))
-
-    const link = document.createElement('a')
-    link.href = url
-    link.download = fileName
-
-    document.body.appendChild(link)
-    link.click()
-
-    window.URL.revokeObjectURL(url)
-    document.body.removeChild(link)
-
-    ElMessage.success("开始下载")
-  } catch (e) {
-    ElMessage.error('下载失败')
-  }
-}
 
 onMounted(() => {
   const id = route.query.id

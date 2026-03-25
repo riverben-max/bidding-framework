@@ -6,12 +6,10 @@
       </div>
     </router-link>
     <el-tabs class="tabs" style="width: 30%;" :stretch="true" @tab-click="handleTabChange">
-      <el-tab-pane label="平台动态" name="/info/list"/>
-      <el-tab-pane label="政策法规" name="policylaw"/>
-      <el-tab-pane label="违规投诉" name="/complaint/list"/>
-      <el-tab-pane label="项目信息" name="project" />
-      <el-tab-pane label="兑换奖励" name="shopping" />
-      <el-tab-pane label="积分交易" name="deal" />
+      <el-tab-pane label="首页" name="0"/>
+      <el-tab-pane label="政策法规" name="1"/>
+      <el-tab-pane label="违规投诉" name="2"/>
+      <el-tab-pane label="会员服务" name="3"/>
     </el-tabs>
 
 
@@ -54,7 +52,8 @@
         </svg>
       </div>
 
-      <div class="user" style="width: 100px">
+      <div class="user" style="width: 140px; display: flex; align-items: center;">
+        <img :src="avatar || profileImg" style="width: 30px; height: 30px; border-radius: 50%; margin-right: 8px;" />
         <span v-if="realName === ''" @click="handleClickUserInfo">请登录</span>
         <el-dropdown v-else>
           <span @click="handleClickUserInfo">{{ realName}}</span>
@@ -66,7 +65,7 @@
             </el-dropdown-menu>
           </template>
         </el-dropdown>
-        <el-icon><CaretBottom /></el-icon>
+        <el-icon style="margin-left: 5px;"><CaretBottom /></el-icon>
       </div>
     </div>
   </div>
@@ -75,13 +74,15 @@
 <script>
 import { mapGetters } from 'vuex'
 import BidMessageList from '@/views/bidMessage/BidMessageList.vue'
+import profileImg from '@/assets/images/profile.jpg'
 
 export default {
   name: 'Header',
   components: { BidMessageList },
   data() {
     return {
-      routers: ['/info/list', '/policylaw/list', '/complaint/list', '/integral/project','/integral/shopping', '/integral/deal']
+      profileImg,
+      routers: ['/index', '/policylaw/list', '/complaint/list', '/member/service']
     }
   },
   methods: {

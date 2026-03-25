@@ -136,6 +136,18 @@ export const constantRoutes = [
             path: '/integral/userinfo',
             component: () => import('@/views/integral/userinfo.vue')
           },
+          {
+            path: '/member/service',
+            component: () => import('@/views/bid/memberService/index.vue')
+          },
+          {
+            path: '/member/buy',
+            component: () => import('@/views/bid/memberService/buy.vue')
+          },
+          {
+            path: '/member/rights',
+            component: () => import('@/views/bid/memberService/rights.vue')
+          },
         ]
       }
     ]
